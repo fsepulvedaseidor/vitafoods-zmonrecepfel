@@ -1,0 +1,453 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:t="sap.ui.table" xmlns:f="sap.ui.layout.form">
+
+	<Dialog
+		id="dialogContab"
+		title="Contabilización"
+        
+        >
+		<content>
+
+
+<f:Form
+                                id="frm_contab_fi"
+                                editable="true"
+                                ariaLabelledBy="Title1"
+                         
+                            >
+                               
+                                <f:layout>
+                                    <f:ResponsiveGridLayout
+                                        labelSpanXL="4"
+                                        labelSpanL="4"
+                                        labelSpanM="12"
+                                        labelSpanS="12"
+                                        adjustLabelSpan="false"
+                                        emptySpanXL="0"
+                                        emptySpanL="0"
+                                        emptySpanM="0"
+                                        emptySpanS="0"
+                                        columnsXL="2"
+                                        columnsL="2"
+                                        columnsM="2"
+                                        singleContainerFullSize="false"
+                                    />
+                                </f:layout>
+                                <f:formContainers>
+                                    <f:FormContainer
+                                    
+                                        ariaLabelledBy="Title2"
+                                    >
+                                        <f:toolbar>
+                                            <Toolbar >
+                                                <Title
+                                                    text="Datos cabecera"
+                                                />
+                                             
+                                            </Toolbar>
+                                        </f:toolbar>
+                                        <f:formElements>
+                                            <f:FormElement
+                                                label="Sociedad"
+                                            >
+                                                <f:fields>
+                                                    <Input  value="{contab>/Sociedad}" valueState="{contab>/SociedadState}" />
+                                                </f:fields>
+                                            </f:FormElement>
+
+                                            <f:FormElement
+                                                label="Fecha Documento"
+                                            >
+                                                <f:fields>
+                                                    <DatePicker
+                                                      valueState="{contab>/FechaDocState}"
+                                                        value="{
+															'path':'contab>/FechaDocumento',
+															'type':'sap.ui.model.type.Date',
+															'formatOptions': {
+                                                                'UTC': true,
+																'pattern': 'dd-MM-yyyy'
+															}
+														}"
+                                                     
+                                                        class="sapUiSmallMarginBottom"
+                                                    />
+                                                </f:fields>
+                                            </f:FormElement>
+                                             <f:FormElement
+                                                label="Fecha Contab."
+                                            >
+                                                <f:fields>
+                                                    <DatePicker
+                                                       valueState="{contab>/FechaContabState}"
+                                                        value="{
+                                                            'path':'contab>/FechaContab',
+															'type':'sap.ui.model.type.Date',
+															'formatOptions': {
+                                                                'UTC': true,
+																'pattern': 'dd-MM-yyyy'
+															}
+														}"
+                                                      
+                                                        class="sapUiSmallMarginBottom"
+                                                    />
+                                                </f:fields>
+                                            </f:FormElement>
+
+
+                                            <f:FormElement
+                                                label="Texto Cabecera"
+                                            >
+                                                <f:fields>
+                                                    <Input 
+                                                        value="{contab>/TextoCabecera}"
+                                                    />
+                                                </f:fields>
+                                            </f:FormElement>
+
+                                             <f:FormElement
+                                                label="¿Calcular impuesto?"
+                                            >
+                                                <f:fields>
+                                                        <CheckBox text="" selected="{contab>/calc_impto}" />
+
+                                                </f:fields>
+                                            </f:FormElement>
+
+                                              <f:FormElement
+                                                label="Importe"
+                                            >
+                                                <f:fields>
+
+
+                            <!--               
+                            <Input
+                                                        value="{
+							parts: [
+								{path: 'contab>/Importe'},
+								{path: 'contab>/Moneda'}
+							],
+							type: 'sap.ui.model.type.Currency',
+							formatOptions: {showMeasure: false}
+						}"
+                                                    /> -->
+                            <Input
+                                                        value="{
+							parts: [
+								{path: 'contab>/Importe'},
+								{path: 'contab>/Moneda'}
+							],
+							type: 'sap.ui.model.type.Currency',
+							formatOptions: {showMeasure: false, decimals: 0}
+						}"
+                                                    />
+
+                                                 
+                                                </f:fields>
+                                            </f:FormElement>
+                                      
+                                        </f:formElements>
+                                    </f:FormContainer>
+                                    <f:FormContainer
+                                        ariaLabelledBy="Title3"
+                                    >
+                                        <f:toolbar>
+                                            <Toolbar >
+                                                <Title
+                                                    text=""
+                                                />
+                                                <ToolbarSpacer
+                                                />
+                                            </Toolbar>
+                                        </f:toolbar>
+                                        <f:formElements>
+                                            <f:FormElement
+                                                id="IDGenFormElement2_1"
+                                                label="Tipo Doc."
+                                            >
+                                                <f:fields>
+                                                <Select
+                                                        selectedKey="{contab>/TipoDoc}"
+                                                        items="{modeloClaseDoc>/results}"
+                                                        valueState="{contab>/TipoDocState}"
+                                                        forceSelection="false"
+                                                    >
+                                                        <items>
+                                                            <core:Item
+                                                                text="{modeloClaseDoc>ClaseDoc} - {modeloClaseDoc>Descripcion}"
+                                                                key="{modeloClaseDoc>ClaseDoc}"
+                                                            />
+                                                        </items>
+                                                    </Select>
+                                                   
+                                                </f:fields>
+                                            </f:FormElement>
+                                           
+                                            <f:FormElement
+                                                label="Referencia"
+                                            >
+                                                <f:fields>
+                                                
+                                                   <Input
+                                                        value="{contab>/Referencia}" valueState="{contab>/ReferenciaState}"
+                                                    />
+                                                </f:fields>
+                                            </f:FormElement>
+
+                                             <f:FormElement
+                                                label="Proveedor"
+                                            >
+                                                <f:fields>
+                                                
+                                                   <Input
+                                                        value="{contab>/CodProveedor}" valueState="{contab>/ProveedorState}"
+                                                    />
+                                                </f:fields>
+                                            </f:FormElement>
+
+                                            <f:FormElement
+                                                label="Vía Pago"
+                                            >
+                                                <f:fields>
+                                                    <Select
+                                                        selectedKey="{contab>/ViaPago}"
+                                                        items="{modeloViaPago>/results}"
+                                                        valueState="{contab>/ViaPagoState}"
+                                                        forceSelection="false"
+                                                    >
+                                                        <items>
+                                                            <core:Item
+                                                                text="{modeloViaPago>ViaPago} - {modeloViaPago>Descripcion}"
+                                                                key="{modeloViaPago>ViaPago}"
+                                                            />
+                                                        </items>
+                                                    </Select>
+                                                
+                                                </f:fields>
+                                            </f:FormElement>
+
+
+                                            <f:FormElement
+                                                label="Moneda"
+                                            >
+                                                <f:fields>
+                                                     <Input value="{contab>/Moneda}" />
+                                                
+                                                </f:fields>
+                                            </f:FormElement>
+
+
+
+
+                                        </f:formElements>
+                                    </f:FormContainer>
+                                </f:formContainers>
+                            </f:Form>
+
+   
+
+  <t:Table
+                                        rows="{contab>/Asientos}"
+                                        selectionMode="None"
+                                        visibleRowCount="{contab>/Asientos/length}"
+                                        class="sapUiSmallMargin"
+                                        ariaLabelledBy="title"
+                                        id="tabledede2"
+                                    >
+
+                                    	<t:extension>
+                                            <OverflowToolbar style="Clear">
+                                               <Title  text="Asientos contables"/>
+
+                                                <ToolbarSpacer/>
+                                                <Button
+                                                    icon="sap-icon://add" text="Agregar"  
+                                                     press="fnAddAsiento"
+                                                    />
+                                            
+                                            </OverflowToolbar>
+                                        </t:extension>
+
+                                    
+                                    
+                                        <t:columns>
+
+                                        <t:Column  width="auto" >
+                                                <Label
+                                                    text="IndImp"
+                                                />
+                                                <t:template>
+                                              
+                                              <!-- -->
+                                              <Select
+                                                        selectedKey="{contab>IndImp}"
+                                                        forceSelection="false"
+                                                        change="fnSelectIndImp" 
+                                                        items="{path:'modeloIndImp>/results', templateShareable:false}"
+                                                                >
+                                                        <items>
+                                                            <core:Item
+                                                                text="{modeloIndImp>IndicadoImpto} - {modeloIndImp>Descripcion}"
+                                                                key="{modeloIndImp>IndicadoImpto}"
+                                                            />
+                                                        </items>
+                                                    </Select>
+
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+
+                                            <t:Column  width="auto">
+                                                <Label
+                                                    text="Cuenta Mayor"
+                                                />
+                                                <t:template>
+                                                 
+                                               <ComboBox
+                                                        selectedKey="{contab>CuentaMayor}"
+                                                        items="{path:'modeloCtaMayor>/results', templateShareable:false, sorter:{path : 'CuentaMayor'}  }"
+                                                    >
+                                                        <items>
+                                                            <core:Item
+                                                                text="{modeloCtaMayor>CuentaMayor} - {modeloCtaMayor>Descripcion}"
+                                                                key="{modeloCtaMayor>CuentaMayor}"
+                                                            />
+                                                        </items>
+                                                    </ComboBox>
+
+                          
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                             <t:Column  width="auto">
+                                                <Label
+                                                    text="Ind. D/H"
+                                                />
+                                                <t:template>
+
+                                                <!--  -->
+
+                                                    <Select
+                                                         selectedKey="{contab>IndDH}"
+                                                        forceSelection="false"
+                                                        items="{path:'modeloDH>/results', templateShareable:false}"
+                                                                >
+                                                        <items>
+                                                            <core:Item
+                                                                text="{modeloDH>Descripcion}"
+                                                                key="{modeloDH>Value}"
+                                                            />
+                                                        </items>
+                                                    </Select>
+                                          
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+
+              
+
+                                             <t:Column  width="auto" >
+                                                <Label
+                                                    text="Importe"
+                                                />
+                                                <t:template>
+                                              
+                                                      <Input value="{
+                                                            parts: [
+                                                                {path: 'contab>Importe'},
+                                                                {path: 'contab>Moneda'}
+                                                            ],
+                                                            type: 'sap.ui.model.type.Currency',
+                                                            formatOptions: {showMeasure: false, decimals: 0}
+                                                        }"
+                                                      
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                            
+
+                                             <t:Column  width="auto" >
+                                                <Label
+                                                    text="Centro Costo"
+                                                />
+                                                <t:template>
+                                              
+                                                      <Input value="{contab>CentroCosto}" 
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                             
+
+
+                                             <t:Column  width="auto" >
+                                                <Label
+                                                    text="Orden"
+                                                />
+                                                <t:template>
+                                              
+                                              	<ComboBox
+                                                    selectedKey="{contab>OrderId}"
+                                                    items="{path:'modeloOrden>/results', templateShareable:false, sorter:{path : 'OrderId'}  }">
+                                                    <core:Item
+                                                                text="{modeloOrden>OrderId} - {modeloOrden>Descripcion}"
+                                                                key="{modeloOrden>OrderId}"
+                                                            />
+                                                </ComboBox>
+
+                                     
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                            <t:Column  width="auto" >
+                                                <Label
+                                                    text="Asignación"
+                                                />
+                                                <t:template>
+                                              
+                                                      <Input value="{contab>Asignacion}" 
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+                                      
+
+                                             <t:Column  width="auto">
+                                                <Label
+                                                    text="Acciones"
+                                                />
+                                                <t:template>
+                                                        
+                                                    <HBox class="sapUiContentPadding" >
+
+
+                                                    <Button icon="sap-icon://decline"   press="fnEliminarAsiento" ></Button>
+                                                    </HBox>
+                                                </t:template>
+                                            </t:Column>
+              
+                                        </t:columns>
+                                    </t:Table>                      
+     
+
+	</content>
+	
+    	<buttons>
+			<Button type="Success" text="Contabilizar"
+				press="fnEnviarContabilizacion">
+			</Button>
+			<Button type="Reject" text="Cancelar"
+				press="fnCerrarDialogContab">
+			</Button>
+		</buttons>
+
+
+	</Dialog>
+
+</core:FragmentDefinition>

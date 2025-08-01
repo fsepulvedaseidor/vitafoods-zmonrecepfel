@@ -1,0 +1,164 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:t="sap.ui.table">
+
+	<Dialog
+		id="dialogRef"
+		title="Edicion de Referencias"
+        
+        >
+		<content>
+
+
+
+  <t:Table
+                                        rows="{referencias>/results}"
+                                        selectionMode="None"
+                                        visibleRowCount="{referencias>/results/length}"
+                                        class="sapUiSmallMargin"
+                                        ariaLabelledBy="title"
+                                    >
+
+                                    	<t:extension>
+                                            <OverflowToolbar style="Clear">
+                                                <ToolbarSpacer/>
+                                                <Button
+                                                    icon="sap-icon://add" text="Agregar Orden de Compra"  
+                                                     press="fnAddReferencia"
+                                                    />
+                                            
+                                            </OverflowToolbar>
+                                        </t:extension>
+
+                                    
+                                    
+                                        <t:columns>
+                                            <t:Column  width="4rem">
+                                                <Label
+                                                    text="#"
+                                                />
+                                                <t:template>
+                                                   <Text
+                                          
+                                                        text="{referencias>NroLinea}"
+                                                        wrapping="false"
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                             <t:Column  width="14rem">
+                                                <Label
+                                                    text="TipoRef"
+                                                />
+                                                <t:template>
+
+                                                    <Text
+                                          
+                                                        text="{referencias>CodTipoDocRef} - {referencias>DescTipoDocRef}"
+                                                        wrapping="false"
+                                                    />
+
+                                          
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+
+              
+              
+                                            <t:Column  width="auto" visible="false">
+                                                <Label
+                                                    text="Fecha"
+                                                />
+                                                <t:template>
+                                                 
+                                                <DatePicker
+                                                        id="fecha"
+                                                        displayFormat="dd-MM-yyyy"
+                                                        editable="false"
+                                                        value="{
+                                                                                'path':'referencias>FechaDocRef',
+                                                                                'type':'sap.ui.model.type.Date',
+                                                                                'formatOptions': {
+                                                                                    'UTC': true,
+                                                                                    'pattern': 'dd-MM-y'
+                                                                                }
+                                                                            }"
+                                                        placeholder="Enter Date"
+                                                    />
+                                
+                                                    
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                             <t:Column  width="auto" visible="false">
+                                                <Label
+                                                    text="Razón"
+                                                />
+                                                <t:template>
+                                              
+                                                      <Input value="{referencias>RazonReferencia}" editable="false"
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                            <t:Column  width="auto">
+                                                <Label
+                                                    text="Folio"
+                                                />
+                                                <t:template>
+
+                                                  <Input class="sapUiTinyMarginTop"
+                                                    showSuggestion="true"
+                                                    showValueHelp="true"
+                                                    suggestionItemSelected=".onSuggestMaterial"
+                                                    valueHelpRequest=".onMaterialHelpRequest"
+                                                    suggestionItems="{modelOCProveedor>/results}"
+                                                    value="{referencias>Folio}"
+                                                    editable="{referencias>editable}">
+                                                    <suggestionItems>
+                                                        <core:Item text="{modelOCProveedor>OrdenCompra}" />
+                                                    </suggestionItems>
+                                                </Input>
+
+
+                                        
+
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                             <t:Column  width="auto">
+                                                <Label
+                                                    text="Acciones"
+                                                />
+                                                <t:template>
+                                                        
+                                                    <HBox class="sapUiContentPadding" >
+
+
+                                                    <Button icon="sap-icon://decline" visible="{= ${referencias>nuevo} === true ? false : true}"   press="fnEliminarRef" ></Button>
+                                                    <Button icon="sap-icon://edit" visible="{= ${referencias>nuevo} === false ? true : false}"  press="fnEditarRef"></Button>
+                                                    <Button icon="sap-icon://save" visible="{referencias>visibleSave}" type="Accept" text="Guardar" press="fnGuardarDialogRef"></Button>
+                                                    </HBox>
+                                                </t:template>
+                                            </t:Column>
+              
+                                        </t:columns>
+                                    </t:Table>                      
+     
+
+	</content>
+	
+    	<buttons>
+			
+			<Button type="Reject" text="Cancelar"
+				press="fnCerrarDialogRef">
+			</Button>
+		</buttons>
+
+
+	</Dialog>
+
+</core:FragmentDefinition>

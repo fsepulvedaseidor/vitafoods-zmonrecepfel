@@ -1,0 +1,132 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:t="sap.ui.table">
+
+  
+  <t:Table
+                                        rows="{modeloValidaciones>/results}"
+                                        selectionMode="None"
+                                        visibleRowCount="{modeloValidaciones>/results/length}"
+                                        paste="onPaste"
+                                        ariaLabelledBy="title"
+                                    >
+
+                                    	<t:extension>
+                                            <OverflowToolbar style="Clear">
+                                                <Title id="title" text="Validaciones"/>
+                                                <ToolbarSpacer/>
+                                                <Button
+                                                    icon="sap-icon://bbyd-active-sales" text="Re-Validar"  
+                                                     press="fnRevalidar"
+                                                    />
+                                            
+                                            </OverflowToolbar>
+                                        </t:extension>
+
+                                    
+                                        <t:columns>
+                                            <t:Column  width="4rem">
+                                                <Label
+                                                    text="#"
+                                                />
+                                                <t:template>
+                                                   <core:Icon
+                                                        src="{modeloValidaciones>icon}"
+                                                        class="size1"
+                                                        color="{modeloValidaciones>color}" >
+                                                        <core:layoutData>
+                                                            <FlexItemData growFactor="1" />
+                                                        </core:layoutData>
+                                                    </core:Icon>
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                             <t:Column  width="8rem">
+                                                <Label
+                                                    text="Estado"
+                                                />
+                                                <t:template>
+                                                    <Text
+                                          
+                                                        text="{modeloValidaciones>estadoDesc}"
+                                                        wrapping="false"
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+
+                                            <t:Column  width="auto">
+                                                <Label
+                                                    text="Descripción"
+                                                />
+                                                <t:template>
+                                                    <Text
+                                          
+                                                        text="{modeloValidaciones>DescrValidacion}"
+                                                        wrapping="false"
+                                                    />
+                                                    
+                                                </t:template>
+                                            </t:Column>
+              
+                                        </t:columns>
+                                    </t:Table>
+  <!--  <Table id="idProductsTabssle"  noDataText="No hay datos" mode="None"
+                            items="{modeloDatos>/to_Validaciones/results}" inset="false" fixedLayout="false" >
+                            <headerToolbar>
+                                <Toolbar>
+                                    <content>
+                                        <Title text="Información" level="H2"/>
+                                    <ToolbarSpacer ></ToolbarSpacer>
+                  <Button icon="sap-icon://bbyd-active-sales" text="Re-Validar"   press="fnRevalidar"></Button>
+
+                                        
+                                    </content>
+                                </Toolbar>
+                            </headerToolbar>
+                            <columns>
+
+                                   <Column minScreenWidth="Tablet" width="6em" hAlign="Left"	demandPopin="false"  >
+                                    <Text text="Validacion"/>
+                                </Column>
+                           
+                                <Column minScreenWidth="Tablet" width="3em" hAlign="Left"	demandPopin="false" >
+                                    <Text text="Validacion"/>
+                                </Column>
+
+                           
+                                
+       
+                                                        
+                            </columns>
+                            <items>
+                                <ColumnListItem >
+                                    <cells>
+                                       
+                            
+                           
+                                 
+                                    <HBox class="sapUiContentPadding" >
+                                       
+
+                                        	<core:Icon
+                                                src="{modeloDatos>icon}"
+                                                class="size2"
+                                                color="{modeloDatos>color}" >
+                                            	<core:layoutData>
+                                                    <FlexItemData growFactor="1" />
+                                                </core:layoutData>
+                                            </core:Icon>
+
+                                            <Text class="sapUiContentPadding" text="{modeloDatos>estadoDesc}" />
+                                    </HBox>
+                                        
+
+                                         <Text text="{modeloDatos>DescrValidacion}"/>
+                                        
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table> -->
+                       
+          
+</core:FragmentDefinition>

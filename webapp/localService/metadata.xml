@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4hqas:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZCDS_C_RECDTE_CAB_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <EntityType Name="ValidacionesType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Sociedad"/>
+                    <PropertyRef Name="PosicString"/>
+                </Key>
+                <Property Name="Sociedad" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="PosicString" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="DescrValidacion" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+            </EntityType>
+            <EntityType Name="MotivoRechazoType" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="codigo"/>
+                </Key>
+                <Property Name="codigo" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="descripcion" sap:label=""/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="200" sap:label=""/>
+            </EntityType>
+            <EntityType Name="ParametrizacionesType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Sociedad"/>
+                    <PropertyRef Name="Parametro"/>
+                </Key>
+                <Property Name="Sociedad" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="Parametro" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label=""/>
+                <Property Name="Descripcion" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+                <Property Name="activo" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Active" sap:quickinfo="Product active?"/>
+            </EntityType>
+            <EntityType Name="CabeceraType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="TipoDte" Type="Edm.String" MaxLength="3" sap:display-format="NonNegative" sap:text="DescTipoDte" sap:label="" sap:value-list="standard"/>
+                <Property Name="DescTipoDte" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="eDocument Chile: DTE Type Description"/>
+                <Property Name="TipoDteDesc" Type="Edm.String" MaxLength="45"/>
+                <Property Name="Folio" Type="Edm.String" MaxLength="10" sap:label=""/>
+                <Property Name="FolioDes" Type="Edm.String" MaxLength="16"/>
+                <Property Name="FechaEmision" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label=""/>
+                <Property Name="RutEmisor" Type="Edm.String" MaxLength="10" sap:label=""/>
+                <Property Name="RutReceptor" Type="Edm.String" MaxLength="10" sap:label=""/>
+                <Property Name="RazonSocial" Type="Edm.String" MaxLength="100" sap:label=""/>
+                <Property Name="MontoNeto" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Moneda" sap:label=""/>
+                <Property Name="MontoExento" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Moneda" sap:label=""/>
+                <Property Name="MontoIva" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Moneda" sap:label=""/>
+                <Property Name="MontoTotal" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Moneda" sap:label=""/>
+                <Property Name="Moneda" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+                <Property Name="FebosId" Type="Edm.String" MaxLength="100" sap:label=""/>
+                <Property Name="Sociedad" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:text="Sociedad" sap:label="Company Code" sap:heading="" sap:value-list="fixed-values"/>
+                <Property Name="FechaRecepcion" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:filter-restriction="interval"/>
+                <Property Name="CodProveedor" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Supplier" sap:quickinfo="Account Number of Supplier"/>
+                <Property Name="StatusContab" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:text="StatusContabText" sap:label="" sap:value-list="fixed-values"/>
+                <Property Name="StatusContabText" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+                <Property Name="FechaContab" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Posting Date" sap:quickinfo="Posting Date in the Document"/>
+                <Property Name="FechaEvento" Type="Edm.DateTime" Precision="0" sap:display-format="Date"/>
+                <Property Name="Checks" Type="Edm.String" MaxLength="35" sap:label=""/>
+                <Property Name="NroDocMaterial" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Document Number" sap:quickinfo="Document Number of an Accounting Document"/>
+                <Property Name="NroDocContable" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Document Number" sap:quickinfo="Document Number of an Accounting Document"/>
+                <Property Name="AnioDocCont" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Fiscal Year"/>
+                <Property Name="ProvExcepOC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CheckSociedad" Type="Edm.String" MaxLength="35" sap:label=""/>
+                <Property Name="reglasOkStatus" Type="Edm.Byte"/>
+                <Property Name="reglasOk" Type="Edm.String" MaxLength="13"/>
+                <Property Name="TipoDocCont" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Document Type"/>
+                <Property Name="urlPDF" Type="Edm.String" MaxLength="200"/>
+                <Property Name="RefOC" Type="Edm.String" MaxLength="1"/>
+                <Property Name="PrimerNoCumple" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+                <Property Name="diasVctoRechazo" Type="Edm.Int32"/>
+                <Property Name="diasVctoRechazoStatus" Type="Edm.Byte"/>
+                <Property Name="descMotRechazo" Type="Edm.String" MaxLength="200" sap:label=""/>
+                <Property Name="MotRechazoCod" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:text="MotRechazoDesc" sap:label="" sap:value-list="fixed-values"/>
+                <Property Name="MotRechazoDesc" Type="Edm.String" MaxLength="200" sap:label=""/>
+                <Property Name="Evento" Type="Edm.String" MaxLength="1" sap:label="" sap:value-list="fixed-values"/>
+                <Property Name="StatusFactoring" Type="Edm.String" MaxLength="2" sap:display-format="NonNegative" sap:label="" sap:value-list="fixed-values"/>
+                <Property Name="StatFactoringText" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+                <Property Name="RecepMultiple" Type="Edm.String" MaxLength="1" sap:label="Recepción Múltiple"/>
+                <Property Name="AreaAsignacion" Type="Edm.String" MaxLength="2" sap:display-format="NonNegative" sap:label=""/>
+                <Property Name="CuentaMayor" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="G/L Account" sap:quickinfo="General Ledger Account"/>
+                <Property Name="CentroCosto" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Cost Center"/>
+                <NavigationProperty Name="to_Detalle" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_2FB64E9179B9ECF545D1907FBEB118B2" FromRole="FromRole_assoc_2FB64E9179B9ECF545D1907FBEB118B2" ToRole="ToRole_assoc_2FB64E9179B9ECF545D1907FBEB118B2"/>
+                <NavigationProperty Name="to_EntradaMercancia" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E" FromRole="FromRole_assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E" ToRole="ToRole_assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E"/>
+                <NavigationProperty Name="to_Factoring" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_3EE75C4AFD8E5C34770B056DEBFD2E38" FromRole="FromRole_assoc_3EE75C4AFD8E5C34770B056DEBFD2E38" ToRole="ToRole_assoc_3EE75C4AFD8E5C34770B056DEBFD2E38"/>
+                <NavigationProperty Name="to_Impuestos" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_84F187C413D09D93C7FF58F043BBE0C1" FromRole="FromRole_assoc_84F187C413D09D93C7FF58F043BBE0C1" ToRole="ToRole_assoc_84F187C413D09D93C7FF58F043BBE0C1"/>
+                <NavigationProperty Name="to_Log" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D" FromRole="FromRole_assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D" ToRole="ToRole_assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D"/>
+                <NavigationProperty Name="to_Parametrizaciones" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_5F0CD20C93E6C7321532440B58ADB6EF" FromRole="FromRole_assoc_5F0CD20C93E6C7321532440B58ADB6EF" ToRole="ToRole_assoc_5F0CD20C93E6C7321532440B58ADB6EF"/>
+                <NavigationProperty Name="to_Referencias" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_C79672B11A3B69FBD8F3558B67CA8B3A" FromRole="FromRole_assoc_C79672B11A3B69FBD8F3558B67CA8B3A" ToRole="ToRole_assoc_C79672B11A3B69FBD8F3558B67CA8B3A"/>
+                <NavigationProperty Name="to_Validaciones" Relationship="ZCDS_C_RECDTE_CAB_CDS.assoc_17D89AFC726CC6EA77A227A5F04F00FF" FromRole="FromRole_assoc_17D89AFC726CC6EA77A227A5F04F00FF" ToRole="ToRole_assoc_17D89AFC726CC6EA77A227A5F04F00FF"/>
+            </EntityType>
+            <EntityType Name="DetalleType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                    <PropertyRef Name="NroLinea"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="NroLinea" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="CodigoMaterial" Type="Edm.String" MaxLength="35" sap:label="Código Material"/>
+                <Property Name="DescMaterial" Type="Edm.String" MaxLength="80"/>
+                <Property Name="Cantidad" Type="Edm.String" MaxLength="18"/>
+                <Property Name="UnidadMedida" Type="Edm.String" MaxLength="4"/>
+                <Property Name="Precio" Type="Edm.String" MaxLength="18"/>
+                <Property Name="NombreItem" Type="Edm.String" MaxLength="80"/>
+                <Property Name="MontoItem" Type="Edm.String" MaxLength="18"/>
+            </EntityType>
+            <EntityType Name="zcds_c_recdte_factoringType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                    <PropertyRef Name="FechaEvento"/>
+                    <PropertyRef Name="RutCesionario"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="FechaEvento" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Date"/>
+                <Property Name="RutCesionario" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="FechaCesion" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date"/>
+                <Property Name="EstadoCesion" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RazonsocialCesionario" Type="Edm.String" MaxLength="100"/>
+                <Property Name="RutCedente" Type="Edm.String" MaxLength="10"/>
+                <Property Name="UrlCesion" Type="Edm.String" MaxLength="200"/>
+                <Property Name="MontoCedido" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Moneda"/>
+                <Property Name="Moneda" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+            </EntityType>
+            <EntityType Name="ImpuestosType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                    <PropertyRef Name="NroLinea"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="NroLinea" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="CodImpuesto" Type="Edm.String" MaxLength="3"/>
+                <Property Name="DescImpuesto" Type="Edm.String" MaxLength="50"/>
+                <Property Name="TasaImpuesto" Type="Edm.String" MaxLength="5"/>
+                <Property Name="MontoImpuest" Type="Edm.String" MaxLength="18"/>
+            </EntityType>
+            <EntityType Name="zcds_c_recdte_logType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                    <PropertyRef Name="Correlativo"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="Correlativo" Type="Edm.Int32" Nullable="false" sap:label="INT4" sap:quickinfo="4 Byte Signed Integer"/>
+                <Property Name="Fecha" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date"/>
+                <Property Name="Hora" Type="Edm.Time" Precision="0" sap:label="Time"/>
+                <Property Name="Usuario" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name"/>
+                <Property Name="Tipo" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Message Type"/>
+                <Property Name="Mensaje" Type="Edm.String" MaxLength="220" sap:display-format="UpperCase" sap:label="Message Text"/>
+                <Property Name="mensajeStatus" Type="Edm.Byte"/>
+            </EntityType>
+            <EntityType Name="ReferenciasType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                    <PropertyRef Name="NroLinea"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="NroLinea" Type="Edm.String" Nullable="false" MaxLength="2" sap:label=""/>
+                <Property Name="CodTipoDocRef" Type="Edm.String" MaxLength="3" sap:label=""/>
+                <Property Name="DescTipoDocRef" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="eDocument Chile: DTE Type Description"/>
+                <Property Name="Folio" Type="Edm.String" MaxLength="18" sap:label=""/>
+                <Property Name="FechaDocRef" Type="Edm.String" MaxLength="8"/>
+                <Property Name="RazonReferencia" Type="Edm.String" MaxLength="90" sap:label="Razón Referencia"/>
+            </EntityType>
+            <EntityType Name="RefEMType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="IdDTE"/>
+                    <PropertyRef Name="NroLinea"/>
+                </Key>
+                <Property Name="IdDTE" Type="Edm.String" Nullable="false" MaxLength="35" sap:label=""/>
+                <Property Name="NroLinea" Type="Edm.String" Nullable="false" MaxLength="2" sap:label=""/>
+                <Property Name="DoctoMaterial" Type="Edm.String" MaxLength="18" sap:label=""/>
+                <Property Name="Total" Type="Edm.Decimal" Precision="14" Scale="3" sap:unit="Moneda"/>
+                <Property Name="Moneda" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+            </EntityType>
+            <EntityType Name="ZCDS_I_bukrsType" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="bukrs"/>
+                </Key>
+                <Property Name="bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="butxt" sap:label="Company Code"/>
+                <Property Name="butxt" Type="Edm.String" MaxLength="25" sap:label="Company Name" sap:quickinfo="Name of Company Code or Company"/>
+            </EntityType>
+            <EntityType Name="ZCDS_I_estado_doc_siiType" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="status_id"/>
+                </Key>
+                <Property Name="status_id" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="status_text" sap:label="Lower Value" sap:quickinfo="Values for Domains: Single Value/Lower Limit"/>
+                <Property Name="status_text" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+            </EntityType>
+            <EntityType Name="ZCDS_I_STATUS_CONTDTEType" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="status_id"/>
+                </Key>
+                <Property Name="status_id" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="status_text" sap:label="Lower Value" sap:quickinfo="Values for Domains: Single Value/Lower Limit"/>
+                <Property Name="status_text" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+            </EntityType>
+            <EntityType Name="zcds_i_status_factType" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CodStatusFactoring"/>
+                </Key>
+                <Property Name="CodStatusFactoring" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="DescrStatusFact" sap:label="Lower Value" sap:quickinfo="Values for Domains: Single Value/Lower Limit"/>
+                <Property Name="DescrStatusFact" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+            </EntityType>
+            <EntityType Name="ZCDS_I_TIPO_DTEType" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="tipodte"/>
+                </Key>
+                <Property Name="tipodte" Type="Edm.String" Nullable="false" MaxLength="3" sap:display-format="NonNegative" sap:text="tipodte_des" sap:label="DTE Type" sap:quickinfo="Type of Electronic Tributary Document DTE"/>
+                <Property Name="tipodte_des" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="eDocument Chile: DTE Type Description"/>
+            </EntityType>
+            <Association Name="assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.RefEMType" Multiplicity="*" Role="ToRole_assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E"/>
+            </Association>
+            <Association Name="assoc_3EE75C4AFD8E5C34770B056DEBFD2E38" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_3EE75C4AFD8E5C34770B056DEBFD2E38"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.zcds_c_recdte_factoringType" Multiplicity="*" Role="ToRole_assoc_3EE75C4AFD8E5C34770B056DEBFD2E38"/>
+            </Association>
+            <Association Name="assoc_84F187C413D09D93C7FF58F043BBE0C1" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_84F187C413D09D93C7FF58F043BBE0C1"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.ImpuestosType" Multiplicity="*" Role="ToRole_assoc_84F187C413D09D93C7FF58F043BBE0C1"/>
+            </Association>
+            <Association Name="assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.zcds_c_recdte_logType" Multiplicity="*" Role="ToRole_assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D"/>
+            </Association>
+            <Association Name="assoc_5F0CD20C93E6C7321532440B58ADB6EF" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_5F0CD20C93E6C7321532440B58ADB6EF"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.ParametrizacionesType" Multiplicity="*" Role="ToRole_assoc_5F0CD20C93E6C7321532440B58ADB6EF"/>
+            </Association>
+            <Association Name="assoc_C79672B11A3B69FBD8F3558B67CA8B3A" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_C79672B11A3B69FBD8F3558B67CA8B3A"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.ReferenciasType" Multiplicity="*" Role="ToRole_assoc_C79672B11A3B69FBD8F3558B67CA8B3A"/>
+            </Association>
+            <Association Name="assoc_17D89AFC726CC6EA77A227A5F04F00FF" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_17D89AFC726CC6EA77A227A5F04F00FF"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.ValidacionesType" Multiplicity="*" Role="ToRole_assoc_17D89AFC726CC6EA77A227A5F04F00FF"/>
+            </Association>
+            <Association Name="assoc_2FB64E9179B9ECF545D1907FBEB118B2" sap:content-version="1">
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" Multiplicity="1" Role="FromRole_assoc_2FB64E9179B9ECF545D1907FBEB118B2"/>
+                <End Type="ZCDS_C_RECDTE_CAB_CDS.DetalleType" Multiplicity="*" Role="ToRole_assoc_2FB64E9179B9ECF545D1907FBEB118B2"/>
+            </Association>
+            <EntityContainer Name="ZCDS_C_RECDTE_CAB_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="Validaciones" EntityType="ZCDS_C_RECDTE_CAB_CDS.ValidacionesType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="MotivoRechazo" EntityType="ZCDS_C_RECDTE_CAB_CDS.MotivoRechazoType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Parametrizaciones" EntityType="ZCDS_C_RECDTE_CAB_CDS.ParametrizacionesType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Cabecera" EntityType="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Detalle" EntityType="ZCDS_C_RECDTE_CAB_CDS.DetalleType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zcds_c_recdte_factoring" EntityType="ZCDS_C_RECDTE_CAB_CDS.zcds_c_recdte_factoringType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Impuestos" EntityType="ZCDS_C_RECDTE_CAB_CDS.ImpuestosType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zcds_c_recdte_log" EntityType="ZCDS_C_RECDTE_CAB_CDS.zcds_c_recdte_logType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="Referencias" EntityType="ZCDS_C_RECDTE_CAB_CDS.ReferenciasType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="RefEM" EntityType="ZCDS_C_RECDTE_CAB_CDS.RefEMType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_I_bukrs" EntityType="ZCDS_C_RECDTE_CAB_CDS.ZCDS_I_bukrsType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_I_estado_doc_sii" EntityType="ZCDS_C_RECDTE_CAB_CDS.ZCDS_I_estado_doc_siiType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_I_STATUS_CONTDTE" EntityType="ZCDS_C_RECDTE_CAB_CDS.ZCDS_I_STATUS_CONTDTEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="zcds_i_status_fact" EntityType="ZCDS_C_RECDTE_CAB_CDS.zcds_i_status_factType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZCDS_I_TIPO_DTE" EntityType="ZCDS_C_RECDTE_CAB_CDS.ZCDS_I_TIPO_DTEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_5F0CD20C93E6C7321532440B58ADB6EF" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_5F0CD20C93E6C7321532440B58ADB6EF" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_5F0CD20C93E6C7321532440B58ADB6EF"/>
+                    <End EntitySet="Parametrizaciones" Role="ToRole_assoc_5F0CD20C93E6C7321532440B58ADB6EF"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_2FB64E9179B9ECF545D1907FBEB118B2" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_2FB64E9179B9ECF545D1907FBEB118B2" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_2FB64E9179B9ECF545D1907FBEB118B2"/>
+                    <End EntitySet="Detalle" Role="ToRole_assoc_2FB64E9179B9ECF545D1907FBEB118B2"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D"/>
+                    <End EntitySet="zcds_c_recdte_log" Role="ToRole_assoc_04D9B03D16A9F2DC76FD4F30D4ECF29D"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_84F187C413D09D93C7FF58F043BBE0C1" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_84F187C413D09D93C7FF58F043BBE0C1" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_84F187C413D09D93C7FF58F043BBE0C1"/>
+                    <End EntitySet="Impuestos" Role="ToRole_assoc_84F187C413D09D93C7FF58F043BBE0C1"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_17D89AFC726CC6EA77A227A5F04F00FF" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_17D89AFC726CC6EA77A227A5F04F00FF" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_17D89AFC726CC6EA77A227A5F04F00FF"/>
+                    <End EntitySet="Validaciones" Role="ToRole_assoc_17D89AFC726CC6EA77A227A5F04F00FF"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_C79672B11A3B69FBD8F3558B67CA8B3A" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_C79672B11A3B69FBD8F3558B67CA8B3A" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_C79672B11A3B69FBD8F3558B67CA8B3A"/>
+                    <End EntitySet="Referencias" Role="ToRole_assoc_C79672B11A3B69FBD8F3558B67CA8B3A"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_3EE75C4AFD8E5C34770B056DEBFD2E38" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_3EE75C4AFD8E5C34770B056DEBFD2E38" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_3EE75C4AFD8E5C34770B056DEBFD2E38"/>
+                    <End EntitySet="zcds_c_recdte_factoring" Role="ToRole_assoc_3EE75C4AFD8E5C34770B056DEBFD2E38"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E" Association="ZCDS_C_RECDTE_CAB_CDS.assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="Cabecera" Role="FromRole_assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E"/>
+                    <End EntitySet="RefEM" Role="ToRole_assoc_2E235CCE84172AAD3CE2B9B01F4A2F9E"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType/TipoDte" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Tipos DTE"/>
+                        <PropertyValue Property="CollectionPath" String="ZCDS_I_TIPO_DTE"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="TipoDte"/>
+                                    <PropertyValue Property="ValueListProperty" String="tipodte"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="tipodte_des"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType/Sociedad" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Sociedad"/>
+                        <PropertyValue Property="CollectionPath" String="ZCDS_I_bukrs"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Sociedad"/>
+                                    <PropertyValue Property="ValueListProperty" String="bukrs"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="butxt"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType/StatusContab" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Estados de contabilizacion"/>
+                        <PropertyValue Property="CollectionPath" String="ZCDS_I_STATUS_CONTDTE"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="StatusContab"/>
+                                    <PropertyValue Property="ValueListProperty" String="status_id"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="status_text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType/MotRechazoCod" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Motivos de rechazo SII"/>
+                        <PropertyValue Property="CollectionPath" String="MotivoRechazo"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="MotRechazoCod"/>
+                                    <PropertyValue Property="ValueListProperty" String="codigo"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="descripcion"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType/Evento" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Estados de Doc SII"/>
+                        <PropertyValue Property="CollectionPath" String="ZCDS_I_estado_doc_sii"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Evento"/>
+                                    <PropertyValue Property="ValueListProperty" String="status_id"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="status_text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType/StatusFactoring" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Descripción estatus factoring"/>
+                        <PropertyValue Property="CollectionPath" String="zcds_i_status_fact"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="StatusFactoring"/>
+                                    <PropertyValue Property="ValueListProperty" String="CodStatusFactoring"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="DescrStatusFact"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.ZCDS_C_RECDTE_CAB_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.ZCDS_C_RECDTE_CAB_CDS_Entities/Cabecera" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="FechaRecepcion"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZCDS_C_RECDTE_CAB_CDS.CabeceraType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>TipoDte</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://s4hqas:443/sap/opu/odata/sap/ZCDS_C_RECDTE_CAB_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://s4hqas:443/sap/opu/odata/sap/ZCDS_C_RECDTE_CAB_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

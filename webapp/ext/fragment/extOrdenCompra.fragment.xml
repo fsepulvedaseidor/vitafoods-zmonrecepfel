@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog
+    title="Ordenes de Compra"
+    items="{modelOCProveedor>/results}"
+    confirm=".onMaterialHelpClose"
+    cancel=".onMaterialHelpClose">
+    <StandardListItem
+      iconDensityAware="false"
+      iconInset="false"
+      title="{modelOCProveedor>OrdenCompra}"
+      />
+  </SelectDialog>
+</core:FragmentDefinition>
